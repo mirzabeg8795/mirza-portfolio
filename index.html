@@ -38,12 +38,10 @@
   button,[role="button"],a.btn,a.chip{min-height:2.25rem}
 
   /* ---------- HERO ---------- */
-  .hero{background:var(--navy);color:#F5F4F0;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
-    background:
-      repeating-linear-gradient(45deg,transparent 0 26px,rgba(231,226,206,.5) 26px 27px),
-      repeating-linear-gradient(-45deg,transparent 0 26px,rgba(231,226,206,.5) 26px 27px)}
-  .hero-in{position:relative;z-index:1;padding:56px 0 48px}
+  .hero{background:var(--navy) url("banner-bg.jpg") center/cover no-repeat;color:#F5F4F0;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(8,17,40,.88) 0%,rgba(8,17,40,.72) 48%,rgba(8,17,40,.42) 100%)}
+  .hero-in{position:relative;z-index:1;padding:64px 0 56px}
   .hero .role{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
   .hero h1{font-size:clamp(2.1rem,6vw,3.4rem);margin:.35rem 0 .2rem;color:#fff}
   .hero .tag{font-size:clamp(1.05rem,2.6vw,1.35rem);color:#E7E2CE;max-width:640px;margin:.4rem 0 0}
@@ -64,6 +62,7 @@
   section{padding:52px 0 8px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .sec-head h2{font-size:clamp(1.5rem,3.6vw,2rem)}
+  .sec-head h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:10px;border-radius:2px}
   .sec-head p{color:var(--muted);margin:.35rem 0 0;max-width:620px}
   .verified-note{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);color:var(--green);
     font-size:.82rem;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
@@ -79,33 +78,19 @@
 
   /* ---------- PROJECT GRID ---------- */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:12px}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:580px){.grid{grid-template-columns:1fr}}
+  @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .thumb{height:148px;position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff;overflow:hidden}
-  .thumb .mono{position:absolute;top:12px;right:14px;font-family:Georgia,serif;font-size:2rem;
-    font-weight:700;color:rgba(255,255,255,.28);line-height:1}
-  .thumb .domain{font-weight:700;font-size:.95rem;letter-spacing:.02em;position:relative;z-index:1;
-    text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .thumb{height:172px;position:relative;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+  .thumb-logo img{max-height:78px;max-width:84%;width:auto;height:auto;display:block;object-fit:contain}
+  .thumb.bg-light{background:#fff}
+  .thumb.bg-navy{background:#112250}
+  .thumb .domain{position:absolute;left:14px;bottom:12px;font-weight:700;font-size:.9rem;letter-spacing:.02em;z-index:1}
+  .bg-light .domain{color:#112250}
+  .bg-navy .domain{color:#fff}
   .thumb .cat{position:absolute;top:14px;left:14px;font-size:.7rem;font-weight:700;letter-spacing:.1em;
-    text-transform:uppercase;background:rgba(0,0,0,.28);padding:4px 9px;border-radius:999px;z-index:1}
-  .t-rugs{background:linear-gradient(135deg,#7A2E2E,#B4552D 55%,#D9A441)}
-  .t-rugs::before{content:"";position:absolute;inset:0;opacity:.35;
-    background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.35) 18px 19px),
-               repeating-linear-gradient(0deg,transparent 0 18px,rgba(0,0,0,.18) 18px 19px)}
-  .t-decor{background:linear-gradient(135deg,#274156,#4E7A6A 60%,#A8B56B)}
-  .t-decor::before{content:"";position:absolute;inset:0;opacity:.3;
-    background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.5) 0 5px,transparent 6px),
-               radial-gradient(circle at 72% 62%,rgba(255,255,255,.4) 0 7px,transparent 8px),
-               radial-gradient(circle at 48% 82%,rgba(255,255,255,.35) 0 4px,transparent 5px)}
-  .t-brass{background:linear-gradient(135deg,#5C3D11,#9A6B1E 55%,#D9A441)}
-  .t-brass::before{content:"";position:absolute;inset:0;opacity:.35;
-    background:repeating-radial-gradient(circle at 82% 18%,transparent 0 12px,rgba(255,255,255,.4) 12px 13px,transparent 13px 26px)}
-  .t-tech{background:linear-gradient(135deg,#12275A,#3B507D 55%,#5E7CB0)}
-  .t-tech::before{content:"";position:absolute;inset:0;opacity:.3;
-    background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.35) 22px 23px),
-               repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.22) 22px 23px)}
+    text-transform:uppercase;background:rgba(0,0,0,.32);color:#fff;padding:4px 9px;border-radius:999px;z-index:1}
   .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
   .card-body h3{font-size:1.12rem}
   .card-body p{margin:0;color:var(--ink2);font-size:.92rem;flex:1}
@@ -118,10 +103,9 @@
     display:inline-flex;align-items:center;gap:5px;padding:6px 2px}
   .visit:hover{text-decoration:underline}
   .hidden-card{display:none}
-  .banner img{width:100%;height:auto;display:block}
-  .hero-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.35);position:relative;z-index:1;margin-bottom:16px}
-  .logo-badge{position:absolute;top:12px;right:14px;z-index:2;background:#fff;border-radius:9px;padding:5px 9px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.28);max-width:56%}
-  .logo-badge img{max-height:28px;max-width:100%;width:auto;height:auto;display:block}
+  .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(17,34,80,.18);border-color:var(--gold)}
+  .hero-photo{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.4);position:relative;z-index:1;margin-bottom:18px}
 
   /* ---------- SERVICES / PROCESS ---------- */
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:12px}
@@ -145,12 +129,20 @@
   .contact p{color:#C6CEE0;max-width:560px;position:relative;z-index:1}
   .contact .hero-cta{position:relative;z-index:1}
   footer{padding:0 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+  @media(max-width:640px){
+    .hero-in{padding:48px 0 42px;text-align:center}
+    .hero .tag,.hero .sub{margin-left:auto;margin-right:auto}
+    .hero-cta{justify-content:center}
+    .hero-photo{margin-left:auto;margin-right:auto}
+    .filters{justify-content:center}
+    .contact{padding:30px 20px;text-align:center}
+    .contact p{margin-left:auto;margin-right:auto}
+    .contact .hero-cta{justify-content:center}
+  }
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<div class="banner"><img src="banner.jpg" alt="Mirza Salman Beg — Web Dev &amp; E-commerce Expert"></div>
 
 <header class="hero">
   <div class="wrap hero-in">
@@ -195,7 +187,7 @@
     <div class="grid" id="grid">
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • Flagship Store</span><span class="logo-badge"><img src="logo-handmaderugshome.jpg" alt="logo"></span><span class="domain">handmaderugshome.com</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Rugs • Flagship Store</span><img src="logo-handmaderugshome.jpg" alt="Handmade Rugs Home logo"><span class="domain">handmaderugshome.com</span></div>
         <div class="card-body">
           <h3>Handmade Rugs Home</h3>
           <p>The flagship e-commerce store for premium handmade rugs — custom sizes, wool &amp; Oushak rugs, tufted collections and a complete online selling setup with worldwide shipping.</p>
@@ -205,7 +197,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • Exporter Store</span><span class="logo-badge"><img src="logo-senecacarpet.jpg" alt="logo"></span><span class="domain">senecacarpet.com</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Rugs • Exporter Store</span><img src="logo-senecacarpet.jpg" alt="Seneca Carpet logo"><span class="domain">senecacarpet.com</span></div>
         <div class="card-body">
           <h3>Seneca Carpet</h3>
           <p>The store of an ISO 9001:2026 certified carpet manufacturer-exporter from Bhadohi — 79 hand-tufted wool rugs, free worldwide shipping and a trust-focused design for international buyers.</p>
@@ -215,7 +207,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • E-commerce</span><span class="logo-badge"><img src="logo-decorifyrugs.jpg" alt="logo"></span><span class="domain">decorifyrugs.com</span></div>
+        <div class="thumb thumb-logo bg-navy"><span class="cat">Rugs • E-commerce</span><img src="logo-decorifyrugs.jpg" alt="Decorify Rugs logo"><span class="domain">decorifyrugs.com</span></div>
         <div class="card-body">
           <h3>Decorify Rugs</h3>
           <p>The store of a premium rug manufacturer from Bhadohi — 100% hand-knotted Oushak wool rugs, 128 sizes and custom options, free worldwide shipping and 30-day returns.</p>
@@ -225,7 +217,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • Bhadohi</span><span class="logo-badge"><img src="logo-zeeshanorientalrugs.jpg" alt="logo"></span><span class="domain">zeeshanorientalrugs.com</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Rugs • Bhadohi</span><img src="logo-zeeshanorientalrugs.jpg" alt="Zeeshan Oriental Rugs logo"><span class="domain">zeeshanorientalrugs.com</span></div>
         <div class="card-body">
           <h3>Zeeshan Oriental Rugs</h3>
           <p>The store for hand-knotted and hand-tufted oriental rugs from Bhadohi — Persian-style designs, jute &amp; kilim rugs, custom sizes and worldwide shipping.</p>
@@ -235,7 +227,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • New Launch</span><span class="logo-badge"><img src="logo-loomandknots.jpg" alt="logo"></span><span class="domain">loomandknots.com</span></div>
+        <div class="thumb thumb-logo bg-navy"><span class="cat">Rugs • New Launch</span><img src="logo-loomandknots.jpg" alt="Loom and Knots logo"><span class="domain">loomandknots.com</span></div>
         <div class="card-body">
           <h3>Loom &amp; Knots</h3>
           <p>A new brand store for hand-knotted and hand-tufted rugs made in Bhadohi — launched with free worldwide shipping, easy returns and a premium minimal design.</p>
@@ -245,7 +237,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • USA Store</span><span class="logo-badge"><img src="logo-alefhome.jpg" alt="logo"></span><span class="domain">alefhome.store</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Rugs • USA Store</span><img src="logo-alefhome.jpg" alt="Alef Home logo"><span class="domain">alefhome.store</span></div>
         <div class="card-body">
           <h3>Alef Home</h3>
           <p>A store for handmade carpets &amp; rugs for buyers in America (St. Petersburg, Florida) — premium designer collections in many colours, patterns and sizes.</p>
@@ -255,7 +247,7 @@
       </article>
 
       <article class="card" data-cat="decor">
-        <div class="thumb t-decor"><span class="cat">Home Decor • Manufacturer</span><span class="logo-badge"><img src="logo-zurbiyyadecor.jpg" alt="logo"></span><span class="domain">zurbiyyadecor.com</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Home Decor • Manufacturer</span><img src="logo-zurbiyyadecor.jpg" alt="Zurbiyya Decor logo"><span class="domain">zurbiyyadecor.com</span></div>
         <div class="card-body">
           <h3>Zurbiyya Decor</h3>
           <p>A decor brand store from a handmade rug manufacturer — a clean catalog and direct enquiry setup for home decoration products.</p>
@@ -275,7 +267,7 @@
       </article>
 
       <article class="card" data-cat="brass">
-        <div class="thumb t-brass"><span class="cat">Brass • Handicraft</span><span class="logo-badge"><img src="logo-poplibrass.jpg" alt="logo"></span><span class="domain">poplibrass.com</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Brass • Handicraft</span><img src="logo-poplibrass.jpg" alt="Popli Brass logo"><span class="domain">poplibrass.com</span></div>
         <div class="card-body">
           <h3>Popli Brass</h3>
           <p>A website built for a brass handicraft business — a product showcase and enquiry-ready design that takes traditional brass products to online buyers.</p>
@@ -285,7 +277,7 @@
       </article>
 
       <article class="card" data-cat="biz">
-        <div class="thumb t-tech"><span class="cat">Riding Gear • Online Store</span><span class="logo-badge"><img src="logo-axplorex.jpg" alt="logo"></span><span class="domain">axplorex.com</span></div>
+        <div class="thumb thumb-logo bg-light"><span class="cat">Riding Gear • Online Store</span><img src="logo-axplorex.jpg" alt="AxploreX logo"><span class="domain">axplorex.com</span></div>
         <div class="card-body">
           <h3>AxploreX</h3>
           <p>An online store for motorcycle riding gear — helmets, riding jackets, gloves, boots and accessories in one place, with clearance deals and export stock sections.</p>
