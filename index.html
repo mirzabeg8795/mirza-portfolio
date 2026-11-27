@@ -118,6 +118,10 @@
     display:inline-flex;align-items:center;gap:5px;padding:6px 2px}
   .visit:hover{text-decoration:underline}
   .hidden-card{display:none}
+  .banner img{width:100%;height:auto;display:block}
+  .hero-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.35);position:relative;z-index:1;margin-bottom:16px}
+  .logo-badge{position:absolute;top:12px;right:14px;z-index:2;background:#fff;border-radius:9px;padding:5px 9px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.28);max-width:56%}
+  .logo-badge img{max-height:28px;max-width:100%;width:auto;height:auto;display:block}
 
   /* ---------- SERVICES / PROCESS ---------- */
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:12px}
@@ -146,8 +150,11 @@
 </head>
 <body>
 
+<div class="banner"><img src="banner.jpg" alt="Mirza Salman Beg — Web Dev &amp; E-commerce Expert"></div>
+
 <header class="hero">
   <div class="wrap hero-in">
+    <img class="hero-photo" src="mirza.jpg" alt="Mirza Salman Beg">
     <div class="role">Web Developer &amp; E-commerce Growth Specialist</div>
     <h1>Mirza Salman Beg</h1>
     <p class="tag">High-converting e-commerce websites &amp; online stores for manufacturers, exporters and shops.</p>
@@ -188,7 +195,7 @@
     <div class="grid" id="grid">
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • Flagship Store</span><span class="mono">HR</span><span class="domain">handmaderugshome.com</span></div>
+        <div class="thumb t-rugs"><span class="cat">Rugs • Flagship Store</span><span class="logo-badge"><img src="logo-handmaderugshome.jpg" alt="logo"></span><span class="domain">handmaderugshome.com</span></div>
         <div class="card-body">
           <h3>Handmade Rugs Home</h3>
           <p>The flagship e-commerce store for premium handmade rugs — custom sizes, wool &amp; Oushak rugs, tufted collections and a complete online selling setup with worldwide shipping.</p>
@@ -198,7 +205,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • Exporter Store</span><span class="mono">SC</span><span class="domain">senecacarpet.com</span></div>
+        <div class="thumb t-rugs"><span class="cat">Rugs • Exporter Store</span><span class="logo-badge"><img src="logo-senecacarpet.jpg" alt="logo"></span><span class="domain">senecacarpet.com</span></div>
         <div class="card-body">
           <h3>Seneca Carpet</h3>
           <p>The store of an ISO 9001:2026 certified carpet manufacturer-exporter from Bhadohi — 79 hand-tufted wool rugs, free worldwide shipping and a trust-focused design for international buyers.</p>
@@ -218,7 +225,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • Bhadohi</span><span class="mono">ZO</span><span class="domain">zeeshanorientalrugs.com</span></div>
+        <div class="thumb t-rugs"><span class="cat">Rugs • Bhadohi</span><span class="logo-badge"><img src="logo-zeeshanorientalrugs.jpg" alt="logo"></span><span class="domain">zeeshanorientalrugs.com</span></div>
         <div class="card-body">
           <h3>Zeeshan Oriental Rugs</h3>
           <p>The store for hand-knotted and hand-tufted oriental rugs from Bhadohi — Persian-style designs, jute &amp; kilim rugs, custom sizes and worldwide shipping.</p>
@@ -228,7 +235,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • New Launch</span><span class="mono">L&amp;K</span><span class="domain">loomandknots.com</span></div>
+        <div class="thumb t-rugs"><span class="cat">Rugs • New Launch</span><span class="logo-badge"><img src="logo-loomandknots.jpg" alt="logo"></span><span class="domain">loomandknots.com</span></div>
         <div class="card-body">
           <h3>Loom &amp; Knots</h3>
           <p>A new brand store for hand-knotted and hand-tufted rugs made in Bhadohi — launched with free worldwide shipping, easy returns and a premium minimal design.</p>
@@ -238,7 +245,7 @@
       </article>
 
       <article class="card" data-cat="rugs">
-        <div class="thumb t-rugs"><span class="cat">Rugs • USA Store</span><span class="mono">AH</span><span class="domain">alefhome.store</span></div>
+        <div class="thumb t-rugs"><span class="cat">Rugs • USA Store</span><span class="logo-badge"><img src="logo-alefhome.jpg" alt="logo"></span><span class="domain">alefhome.store</span></div>
         <div class="card-body">
           <h3>Alef Home</h3>
           <p>A store for handmade carpets &amp; rugs for buyers in America (St. Petersburg, Florida) — premium designer collections in many colours, patterns and sizes.</p>
@@ -258,7 +265,7 @@
       </article>
 
       <article class="card" data-cat="decor">
-        <div class="thumb t-decor"><span class="cat">Home Decor • Mirzapur</span><span class="mono">RV</span><span class="domain">rugsvivedecor.com</span></div>
+        <div class="thumb t-decor"><span class="cat">Home Decor • Mirzapur</span><span class="logo-badge"><img src="logo-rugsvivedecor.jpg" alt="logo"></span><span class="domain">rugsvivedecor.com</span></div>
         <div class="card-body">
           <h3>Rug's Vive Decor</h3>
           <p>Artisan-made jute &amp; wool rugs from Mirzapur — craftsmanship since 1985, 85+ sizes and an ethically-made, heritage brand website.</p>
@@ -268,7 +275,7 @@
       </article>
 
       <article class="card" data-cat="brass">
-        <div class="thumb t-brass"><span class="cat">Brass • Handicraft</span><span class="mono">PB</span><span class="domain">poplibrass.com</span></div>
+        <div class="thumb t-brass"><span class="cat">Brass • Handicraft</span><span class="logo-badge"><img src="logo-poplibrass.jpg" alt="logo"></span><span class="domain">poplibrass.com</span></div>
         <div class="card-body">
           <h3>Popli Brass</h3>
           <p>A website built for a brass handicraft business — a product showcase and enquiry-ready design that takes traditional brass products to online buyers.</p>
@@ -278,7 +285,7 @@
       </article>
 
       <article class="card" data-cat="biz">
-        <div class="thumb t-tech"><span class="cat">Riding Gear • Online Store</span><span class="mono">AX</span><span class="domain">axplorex.com</span></div>
+        <div class="thumb t-tech"><span class="cat">Riding Gear • Online Store</span><span class="logo-badge"><img src="logo-axplorex.jpg" alt="logo"></span><span class="domain">axplorex.com</span></div>
         <div class="card-body">
           <h3>AxploreX</h3>
           <p>An online store for motorcycle riding gear — helmets, riding jackets, gloves, boots and accessories in one place, with clearance deals and export stock sections.</p>
